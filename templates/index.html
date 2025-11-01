@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Log Anomaly Detector</title></head>
+  <body style="font-family: Arial; padding: 20px;">
+    <h1>Anomaly Detection in Server Logs</h1>
+    <p>Endpoints:</p>
+    <ul>
+      <li>POST /train - start training (form field ae_epochs)</li>
+      <li>POST /detect - send JSON { "lines": ["...","..."] } or upload file</li>
+      <li>POST /visualize - returns PNG plot of anomaly density</li>
+      <li>POST /webhook-alert - receives alerts</li>
+    </ul>
+    <h3>Quick actions</h3>
+    <form action="/train" method="post">
+      Autoencoder epochs: <input name="ae_epochs" value="8" /> <button type="submit">Train models</button>
+    </form>
+    <p>Use scripts/train_models.py for non-interactive training.</p>
+  </body>
+</html>
